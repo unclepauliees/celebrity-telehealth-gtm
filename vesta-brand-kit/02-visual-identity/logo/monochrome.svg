@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 84" width="280" height="84"
+     role="img" aria-label="Vesta wordmark — monochrome">
+  <title>Vesta (monochrome)</title>
+  <!--
+    MONOCHROME USAGE
+    ─────────────────────────────────────────────────────────────────
+    In single-color applications the inner tongue disappears into the
+    solid fill. The remaining shape — an asymmetric upward-pointing
+    flame with a vessel notch at the base — retains its distinctly
+    flame-like silhouette and does NOT read as a water-drop or pin.
+
+    Use on:
+      • Dark backgrounds: fill="#F8F4EE" or fill="#FFFFFF"
+      • Light backgrounds: fill="#1C1410"
+      • Embossed / debossed: single fill color
+
+    The vessel notch (see base of flame) is legible at ≥48px.
+    At 24px, the notch is negligible; the overall silhouette holds.
+    ─────────────────────────────────────────────────────────────────
+  -->
+
+  <!-- Single-color flame (coal) -->
+  <path
+    d="M 30 5
+       C 44 16 52 36 50 56
+       C 48 70 42 80 40 82
+       Q 35 76 30 77
+       Q 25 76 20 82
+       C 18 80 12 70 10 56
+       C 8 36 14 12 30 5 Z"
+    fill="#1C1410"/>
+
+  <!-- Wordmark -->
+  <text
+    x="76" y="60"
+    font-family="'Cormorant Garamond', 'Cormorant', 'Book Antiqua', Palatino, 'Times New Roman', Georgia, serif"
+    font-size="52"
+    font-weight="600"
+    letter-spacing="6"
+    fill="#1C1410">VESTA</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 100" width="300" height="100"
+     role="img" aria-label="Vesta Territory A — The Tended Flame — fine-line mark">
+  <title>Vesta — Territory A: The Tended Flame</title>
+  <!--
+    TERRITORY A: "THE TENDED FLAME" — EVOLUTIONARY
+    Construction: FINE-LINE OUTLINE mark
+    The mark is a stroke-only flame — NOT filled.
+    This is heraldic, calligraphic, elevated.
+    At large sizes, the line weight is the statement.
+    At small sizes, the mark collapses to the outline silhouette.
+    Paired with a delicate, wide-tracked serif wordmark.
+  -->
+
+  <!-- Fine-line flame (stroke only, not filled) — elegant and restrained -->
+  <path
+    d="M 30 8
+       C 44 18 52 36 50 56
+       C 48 70 42 80 40 82
+       Q 35 76 30 77
+       Q 25 76 20 82
+       C 18 80 12 70 10 56
+       C 8 36 14 12 30 8 Z"
+    fill="none"
+    stroke="#B84A1C"
+    stroke-width="1.5"/>
+
+  <!-- Inner tongue as a delicate stroke accent -->
+  <path
+    d="M 30 30
+       C 24 40 20 54 22 64
+       C 24 72 28 78 30 80
+       C 34 76 36 68 36 58
+       C 36 46 34 34 30 30 Z"
+    fill="none"
+    stroke="#B84A1C"
+    stroke-width="0.75"
+    opacity="0.55"/>
+
+  <!-- Thin horizontal rule between mark and wordmark -->
+  <line x1="62" y1="50" x2="64" y2="50" stroke="#C8B8A6" stroke-width="0.5"/>
+
+  <!-- VESTA — delicate serif, extra tracking, classical -->
+  <text
+    x="76" y="62"
+    font-family="'Cormorant Garamond', 'Cormorant', 'Book Antiqua', Palatino, Georgia, serif"
+    font-size="46"
+    font-weight="400"
+    letter-spacing="10"
+    fill="#1C1410">VESTA</text>
+
+  <!-- Fine sub-rule beneath wordmark (heraldic quality) -->
+  <line x1="76" y1="72" x2="284" y2="72" stroke="#B84A1C" stroke-width="0.5" opacity="0.4"/>
+</svg>

@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vesta — Brand Guidelines</title>
+
+  <!--
+    VESTA BRAND GUIDELINES MICROSITE
+    ─────────────────────────────────────────────────────────────────
+    Self-contained. No external dependencies except fonts.
+    Tokens imported via <link rel="stylesheet"> — works on file://
+    (CSS imports work on file://; fetch() does not — this is why we
+    link the CSS file, not load the JSON at runtime).
+    ─────────────────────────────────────────────────────────────────
+  -->
+
+  <!-- Design tokens — the source of truth for all colors, type, spacing -->
+  <link rel="stylesheet" href="02-visual-identity/color/tokens.css">
+
+  <!-- Fonts (external dependency — requires network; system fonts render as fallback) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── RESET ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--color-bg-primary);
+      color: var(--color-text-primary);
+      line-height: var(--leading-normal);
+    }
+
+    /* ── NAVIGATION ─────────────────────────────────────────── */
+    .site-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--vesta-coal);
+      height: 56px;
+      display: flex; align-items: center;
+      padding: 0 var(--space-12);
+      gap: var(--space-8);
+      border-bottom: 1px solid rgba(248,244,238,0.08);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: var(--space-3);
+      text-decoration: none;
+    }
+    .nav-logo-wordmark {
+      font-family: var(--font-display);
+      font-size: 18px; font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--vesta-ivory);
+    }
+    .nav-links { display: flex; gap: var(--space-8); margin-left: auto; }
+    .nav-links a {
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.08em;
+      color: rgba(248,244,238,0.5);
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--vesta-ivory); }
+    .nav-badge {
+      font-size: 9px; font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--vesta-ember);
+      border: 1px solid var(--vesta-ember);
+      padding: 2px 8px;
+    }
+
+    /* ── LAYOUT HELPERS ─────────────────────────────────────── */
+    .page-top { padding-top: 56px; }
+    .section { padding: var(--space-32) var(--space-12); }
+    .section-narrow { max-width: var(--max-width-content); margin: 0 auto; }
+    .section-label {
+      font-size: var(--size-xs);
+      font-weight: var(--weight-medium);
+      letter-spacing: var(--tracking-widest);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-8);
+    }
+
+    /* ── HERO / COVER ──────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background: var(--vesta-coal);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 56px;
+    }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+    .hero-left {
+      display: flex; flex-direction: column;
+      justify-content: center;
+      padding: var(--space-32) var(--space-16);
+    }
+    .hero-mark-wrap { margin-bottom: var(--space-12); }
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 5.5vw, 80px);
+      font-weight: 300; line-height: 1.05;
+      letter-spacing: 0.02em;
+      color: var(--vesta-ivory);
+      margin-bottom: var(--space-6);
+    }
+    .hero-headline em { font-style: normal; color: var(--vesta-amber); }
+    .hero-sub {
+      font-size: var(--size-md); line-height: var(--leading-loose);
+      color: rgba(248,244,238,0.55);
+      max-width: 440px;
+      margin-bottom: var(--space-12);
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: var(--space-3);
+      background: var(--color-cta-bg);
+      color: var(--color-cta-text);
+      padding: var(--space-4) var(--space-8);
+      font-size: var(--size-sm); font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-wide);
+      text-decoration: none; max-width: fit-content;
+    }
+    .hero-right {
+      background: rgba(248,244,238,0.02);
+      border-left: 1px solid rgba(248,244,238,0.06);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: var(--space-8);
+      padding: var(--space-32);
+    }
+    .hero-right-label {
+      font-size: var(--size-xs);
+      letter-spacing: var(--tracking-widest);
+      color: rgba(248,244,238,0.25);
+    }
+
+    /* ── SECTION: THE BRAND ─────────────────────────────────── */
+    .brand-section { background: var(--color-bg-primary); }
+    .brand-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1px;
+      background: var(--color-border-light);
+      margin-top: var(--space-12);
+    }
+    .brand-card {
+      background: var(--color-bg-primary);
+      padding: var(--space-12) var(--space-8);
+    }
+    .brand-card-num {
+      font-family: var(--font-display);
+      font-size: 48px; font-weight: 300;
+      color: var(--vesta-ember);
+      line-height: 1; margin-bottom: var(--space-4);
+    }
+    .brand-card-title {
+      font-family: var(--font-display);
+      font-size: var(--size-2xl); font-weight: 400;
+      margin-bottom: var(--space-3);
+    }
+    .brand-card-body { font-size: var(--size-sm); line-height: var(--leading-loose); color: var(--color-text-secondary); }
+
+    /* ── SECTION: COLOR SYSTEM ──────────────────────────────── */
+    .color-section { background: var(--color-bg-secondary); }
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: var(--space-4);
+      margin-top: var(--space-8);
+    }
+    .swatch {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+    .swatch-color { height: 100px; }
+    .swatch-meta {
+      background: var(--vesta-ivory);
+      padding: var(--space-3) var(--space-4);
+    }
+    .swatch-name { font-size: var(--size-sm); font-weight: var(--weight-semibold); }
+    .swatch-hex { font-size: var(--size-xs); color: var(--color-text-secondary); letter-spacing: 0.04em; }
+    .swatch-ratio { font-size: var(--size-2xs); color: var(--vesta-ember); letter-spacing: 0.04em; margin-top: 2px; }
+
+    /* ── SECTION: TYPOGRAPHY ─────────────────────────────────── */
+    .type-section { background: var(--vesta-blush); }
+    .type-row { margin-bottom: var(--space-12); padding-bottom: var(--space-12); border-bottom: 1px solid var(--color-border-light); }
+    .type-specimen-display {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 300;
+      line-height: 1.05; letter-spacing: 0.02em;
+      color: var(--color-text-primary);
+    }
+    .type-specimen-h1 {
+      font-family: var(--font-display);
+      font-size: 48px; font-weight: 400;
+      line-height: 1.1; letter-spacing: 0.02em;
+    }
+    .type-specimen-h2 {
+      font-family: var(--font-display);
+      font-size: 32px; font-weight: 400;
+    }
+    .type-specimen-h3 {
+      font-family: var(--font-body);
+      font-size: 20px; font-weight: var(--weight-semibold);
+    }
+    .type-specimen-body {
+      font-family: var(--font-body);
+      font-size: var(--size-base); line-height: var(--leading-loose);
+      max-width: var(--max-width-prose);
+    }
+    .type-specimen-label {
+      font-family: var(--font-body);
+      font-size: 11px; font-weight: var(--weight-medium);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+    }
+    .type-meta {
+      font-size: var(--size-xs);
+      color: var(--color-text-secondary);
+      margin-top: var(--space-2);
+      letter-spacing: 0.02em;
+    }
+
+    /* ── SECTION: LOGO MARKS ────────────────────────────────── */
+    .logo-section { background: var(--color-bg-primary); }
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: var(--space-8);
+      margin-top: var(--space-8);
+    }
+    .logo-card {
+      padding: var(--space-12) var(--space-8);
+      border: 1px solid var(--color-border-light);
+      display: flex; flex-direction: column; gap: var(--space-6);
+    }
+    .logo-card-dark { background: var(--vesta-coal); }
+    .logo-card-title { font-size: var(--size-xs); font-weight: var(--weight-medium); letter-spacing: var(--tracking-wide); color: var(--color-text-secondary); }
+    .logo-card-dark .logo-card-title { color: rgba(248,244,238,0.4); }
+    .logo-display { min-height: 80px; display: flex; align-items: center; }
+
+    /* ── SECTION: MARKS AT SCALE ─────────────────────────────── */
+    .scale-row {
+      display: flex; align-items: flex-end; gap: var(--space-8);
+      flex-wrap: wrap; margin-top: var(--space-8);
+      padding: var(--space-8) var(--space-8);
+      background: var(--vesta-stone);
+    }
+    .scale-item { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
+    .scale-label { font-size: 9px; letter-spacing: 0.08em; color: var(--color-text-secondary); }
+
+    /* ── SECTION: FLAME MARK / ANIMATION ───────────────────── */
+    .motion-section { background: var(--vesta-coal); }
+    .motion-section .section-label { color: rgba(248,244,238,0.4); }
+    .motion-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-16);
+      align-items: center;
+      margin-top: var(--space-8);
+    }
+    .motion-description {
+      color: rgba(248,244,238,0.65);
+      font-size: var(--size-md);
+      line-height: var(--leading-loose);
+    }
+    .motion-description strong { color: var(--vesta-ivory); }
+    .motion-spec {
+      margin-top: var(--space-6);
+      display: flex; flex-direction: column; gap: var(--space-3);
+    }
+    .motion-spec-item {
+      display: flex; gap: var(--space-4);
+      font-size: var(--size-sm);
+      color: rgba(248,244,238,0.5);
+    }
+    .motion-spec-key { color: var(--vesta-ember); min-width: 100px; }
+
+    /* ── SECTION: BRAND ARCHITECTURE ─────────────────────────── */
+    .arch-section { background: var(--color-bg-tertiary); }
+    .arch-diagram {
+      background: var(--vesta-coal);
+      padding: var(--space-12);
+      margin-top: var(--space-8);
+      font-family: var(--font-body);
+    }
+    .arch-top {
+      text-align: center;
+      padding-bottom: var(--space-6);
+      border-bottom: 1px solid rgba(248,244,238,0.1);
+      margin-bottom: var(--space-8);
+    }
+    .arch-top-label {
+      font-size: var(--size-xs);
+      letter-spacing: var(--tracking-widest);
+      color: var(--vesta-ash);
+      margin-bottom: var(--space-2);
+    }
+    .arch-vesta-name {
+      font-family: var(--font-display);
+      font-size: 40px; font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--vesta-ivory);
+    }
+    .arch-vesta-sub {
+      font-size: var(--size-xs);
+      letter-spacing: 0.10em;
+      color: var(--vesta-ash);
+      margin-top: var(--space-2);
+    }
+    .arch-children {
+      display: flex; justify-content: center;
+      gap: var(--space-6); flex-wrap: wrap;
+    }
+    .arch-child {
+      border: 1px solid rgba(248,244,238,0.15);
+      padding: var(--space-6);
+      text-align: center; min-width: 180px;
+      position: relative;
+    }
+    .arch-child::before {
+      content: '';
+      position: absolute; top: -20px; left: 50%;
+      transform: translateX(-50%);
+      width: 1px; height: 20px;
+      background: rgba(248,244,238,0.15);
+    }
+    .arch-child-name {
+      font-family: var(--font-display);
+      font-size: 22px; font-weight: 600;
+      color: var(--vesta-ivory); margin-bottom: var(--space-2);
+    }
+    .arch-child-seal {
+      font-size: var(--size-2xs);
+      letter-spacing: 0.10em;
+      color: var(--vesta-ember);
+    }
+
+    /* ── SECTION: VOICE ─────────────────────────────────────── */
+    .voice-section { background: var(--color-bg-primary); }
+    .voice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+      margin-top: var(--space-8);
+    }
+    @media (max-width: 700px) { .voice-grid { grid-template-columns: 1fr; } }
+    .voice-card {
+      padding: var(--space-8);
+      border: 1px solid var(--color-border-light);
+    }
+    .voice-card-label {
+      font-size: var(--size-xs);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-wide);
+      margin-bottom: var(--space-4);
+    }
+    .voice-do .voice-card-label { color: var(--vesta-ember); }
+    .voice-dont .voice-card-label { color: var(--vesta-ash); text-decoration: line-through; }
+    .voice-card p {
+      font-family: var(--font-display);
+      font-size: var(--size-lg);
+      font-weight: 400; line-height: 1.4;
+      font-style: italic;
+    }
+    .voice-dont p { color: var(--color-text-secondary); }
+
+    /* ── SECTION: TERRITORIES ───────────────────────────────── */
+    .territories-section { background: var(--vesta-stone); }
+    .territory-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-6);
+      margin-top: var(--space-8);
+    }
+    .territory-card {
+      background: var(--vesta-ivory);
+      padding: var(--space-8);
+      border-top: 3px solid transparent;
+    }
+    .territory-card.recommended { border-top-color: var(--vesta-ember); }
+    .territory-tag {
+      display: inline-block;
+      font-size: var(--size-2xs);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-wide);
+      padding: 2px 8px;
+      margin-bottom: var(--space-4);
+    }
+    .recommended .territory-tag { background: var(--vesta-ember); color: var(--vesta-white); }
+    .territory-tag-secondary { background: var(--vesta-stone); color: var(--vesta-ash); }
+    .territory-name {
+      font-family: var(--font-display);
+      font-size: var(--size-2xl);
+      font-weight: 600; margin-bottom: var(--space-2);
+    }
+    .territory-sub {
+      font-size: var(--size-sm); font-style: italic;
+      color: var(--color-text-secondary); margin-bottom: var(--space-6);
+    }
+    .territory-hook { font-size: var(--size-sm); line-height: var(--leading-loose); }
+    .territory-link {
+      display: inline-block; margin-top: var(--space-4);
+      font-size: var(--size-xs); font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-wide);
+      color: var(--vesta-ember);
+      text-decoration: none;
+    }
+
+    /* ── SECTION: COMPLIANCE ────────────────────────────────── */
+    .compliance-section { background: var(--vesta-coal); }
+    .compliance-section .section-label { color: rgba(248,244,238,0.4); }
+    .compliance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-4);
+      margin-top: var(--space-8);
+    }
+    .compliance-card {
+      border: 1px solid rgba(248,244,238,0.1);
+      padding: var(--space-6);
+    }
+    .compliance-card-title {
+      font-size: var(--size-sm); font-weight: var(--weight-semibold);
+      color: var(--vesta-ivory); margin-bottom: var(--space-3);
+    }
+    .compliance-card-body { font-size: var(--size-xs); line-height: 1.65; color: rgba(248,244,238,0.5); }
+    .compliance-card-never { color: var(--vesta-ember); font-weight: var(--weight-semibold); }
+
+    /* ── SECTION: ANIMATED MARK ──────────────────────────────── */
+    @media (prefers-reduced-motion: no-preference) {
+      .flame-outer-live {
+        transform-origin: 36px 77px;
+        animation: liveBreathe 3s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      }
+      .flame-inner-live {
+        transform-origin: 36px 77px;
+        animation:
+          liveBreathInner 3s cubic-bezier(0.45, 0, 0.55, 1) infinite,
+          liveGlow 3s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+        animation-delay: 0.3s, 0.3s;
+      }
+      @keyframes liveBreathe {
+        0%, 100% { transform: scaleY(0.97) scaleX(0.99); }
+        50%       { transform: scaleY(1.02) scaleX(1.01); }
+      }
+      @keyframes liveBreathInner {
+        0%, 100% { transform: scaleY(0.95) scaleX(0.96); }
+        50%       { transform: scaleY(1.04) scaleX(1.03); }
+      }
+      @keyframes liveGlow {
+        0%, 100% { fill-opacity: 0.82; }
+        50%       { fill-opacity: 0.97; }
+      }
+    }
+
+    /* ── FOOTER ─────────────────────────────────────────────── */
+    .site-footer {
+      background: var(--vesta-coal);
+      border-top: 1px solid rgba(248,244,238,0.08);
+      padding: var(--space-16) var(--space-12);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: var(--space-8);
+    }
+    .footer-wordmark {
+      font-family: var(--font-display);
+      font-size: 24px; font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--vesta-ivory);
+    }
+    .footer-meta {
+      font-size: var(--size-xs);
+      color: rgba(248,244,238,0.3);
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body class="page-top">
+
+  <!-- NAVIGATION -->
+  <nav class="site-nav">
+    <a href="#" class="nav-logo">
+      <svg width="16" height="22" viewBox="0 0 60 84" aria-hidden="true">
+        <path d="M 30 5 C 44 16 52 36 50 56 C 48 70 42 80 40 82 Q 35 76 30 77 Q 25 76 20 82 C 18 80 12 70 10 56 C 8 36 14 12 30 5 Z" fill="#B84A1C"/>
+        <path d="M 30 28 C 22 36 18 50 20 62 C 22 70 26 76 30 78 C 34 74 38 66 38 56 C 38 44 34 32 30 28 Z" fill="#F8F4EE" fill-opacity="0.92"/>
+      </svg>
+      <span class="nav-logo-wordmark">VESTA</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#brand">Brand</a>
+      <a href="#color">Color</a>
+      <a href="#type">Type</a>
+      <a href="#logo">Logo</a>
+      <a href="#motion">Motion</a>
+      <a href="#arch">Architecture</a>
+      <a href="#voice">Voice</a>
+      <a href="#compliance">Compliance</a>
+      <span class="nav-badge">v1.0</span>
+    </nav>
+  </nav>
+
+  <!-- ── HERO ─────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-mark-wrap">
+        <svg width="52" height="73" viewBox="0 0 60 84" role="img" aria-label="Vesta flame mark">
+          <path class="flame-outer-live"
+            d="M 30 5 C 44 16 52 36 50 56 C 48 70 42 80 40 82 Q 35 76 30 77 Q 25 76 20 82 C 18 80 12 70 10 56 C 8 36 14 12 30 5 Z"
+            fill="#B84A1C"/>
+          <path class="flame-inner-live"
+            d="M 30 28 C 22 36 18 50 20 62 C 22 70 26 76 30 78 C 34 74 38 66 38 56 C 38 44 34 32 30 28 Z"
+            fill="#F8F4EE" fill-opacity="0.92"/>
+        </svg>
+      </div>
+      <h1 class="hero-headline">
+        The brand that<br>
+        keeps the<br>
+        <em>eternal flame.</em>
+      </h1>
+      <p class="hero-sub">
+        Vesta Brand Guidelines — v1.0. The visual and verbal system for the House of Vesta: the parent brand, the seal, the voice, and the architecture that holds the celebrity co-brand model together.
+      </p>
+      <a href="#brand" class="hero-cta">
+        <svg width="12" height="17" viewBox="0 0 60 84" aria-hidden="true">
+          <path d="M 30 5 C 44 16 52 36 50 56 C 48 70 42 80 40 82 Q 35 76 30 77 Q 25 76 20 82 C 18 80 12 70 10 56 C 8 36 14 12 30 5 Z" fill="#FFFFFF"/>
+        </svg>
+        ENTER THE GUIDELINES
+      </a>
+    </div>
+    <div class="hero-right">
+      <p class="hero-right-label">THE SEAL</p>
+      <!-- Full trust seal -->
+      <svg width="160" height="196" viewBox="0 0 180 220" role="img" aria-label="Kept by Vesta trust seal">
+        <circle cx="90" cy="90" r="80" fill="none" stroke="#F8F4EE" stroke-width="1.2"/>
+        <circle cx="90" cy="90" r="73" fill="none" stroke="#F8F4EE" stroke-width="0.4" opacity="0.35"/>
+        <g transform="translate(55, 16) scale(1.17)">
+          <path class="flame-outer-live"
+            d="M 30 5 C 44 16 52 36 50 56 C 48 70 42 80 40 82 Q 35 76 30 77 Q 25 76 20 82 C 18 80 12 70 10 56 C 8 36 14 12 30 5 Z"
+            fill="#B84A1C"/>
+          <path class="flame-inner-live"
+            d="M 30 28 C 22 36 18 50 20 62 C 22 70 26 76 30 78 C 34 74 38 66 38 56 C 38 44 34 32 30 28 Z"
+            fill="#F8F4EE" fill-opacity="0.92"/>
+        </g>
+        <line x1="30" y1="183" x2="150" y2="183" stroke="rgba(248,244,238,0.25)" stroke-width="0.5"/>
+        <text x="90" y="196" text-anchor="middle"
+              font-family="'Cormorant Garamond', Georgia, serif"
+              font-size="13" font-weight="600" letter-spacing="4" fill="#F8F4EE">KEPT BY VESTA</text>
+      </svg>
+      <p class="hero-right-label">TERRITORY C · RECOMMENDED</p>
+    </div>
+  </section>
+
+  <!-- ── BRAND IDEA ─────────────────────────────────────────── -->
+  <section class="section brand-section" id="brand">
+    <div class="section-narrow">
+      <p class="section-label">THE BRAND IDEA</p>
+      <div class="brand-grid">
+        <div class="brand-card">
+          <div class="brand-card-num">01</div>
+          <h3 class="brand-card-title">Flame</h3>
+          <p class="brand-card-body">The vital spark — health, energy, identity. The thing that must never go out. Vesta tends it. It belongs to her.</p>
+        </div>
+        <div class="brand-card">
+          <div class="brand-card-num">02</div>
+          <h3 class="brand-card-title">Sanctuary</h3>
+          <p class="brand-card-body">Care that feels human and private. The inverse of the clinical transaction. Not a cold room. A kept space.</p>
+        </div>
+        <div class="brand-card">
+          <div class="brand-card-num">03</div>
+          <h3 class="brand-card-title">Continuity</h3>
+          <p class="brand-card-body">Always-on care. The flame does not flicker. The vestal fire was never allowed to go out — neither is the care Vesta provides.</p>
+        </div>
+        <div class="brand-card">
+          <div class="brand-card-num">04</div>
+          <h3 class="brand-card-title">Sovereignty</h3>
+          <p class="brand-card-body">Your body. Your fire. You keep it — with Vesta's support, not Vesta's permission. Health as self-possession.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── COLOR SYSTEM ───────────────────────────────────────── -->
+  <section class="section color-section" id="color">
+    <div class="section-narrow">
+      <p class="section-label">COLOR SYSTEM — Tokens from 02-visual-identity/color/tokens.css</p>
+
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch-color" style="background:var(--vesta-coal)"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">Coal</div>
+            <div class="swatch-hex">#1C1410 · --vesta-coal</div>
+            <div class="swatch-ratio">16.57:1 AAA on Ivory</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:var(--vesta-ember)"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">Ember</div>
+            <div class="swatch-hex">#B84A1C · --vesta-ember</div>
+            <div class="swatch-ratio">4.75:1 AA on Ivory (large) · 5.21:1 AA white-on-ember</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:var(--vesta-amber)"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">Amber</div>
+            <div class="swatch-hex">#D4983A · --vesta-amber</div>
+            <div class="swatch-ratio">7.22:1 AAA on Coal · FAIL on Ivory (decorative only)</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:var(--vesta-ivory); border:1px solid var(--vesta-stone)"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">Ivory</div>
+            <div class="swatch-hex">#F8F4EE · --vesta-ivory</div>
+            <div class="swatch-ratio">Primary background</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:var(--vesta-stone)"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">Stone</div>
+            <div class="swatch-hex">#E8DFD3 · --vesta-stone</div>
+            <div class="swatch-ratio">13.77:1 AAA Coal on Stone</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:var(--vesta-blush)"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">Blush</div>
+            <div class="swatch-hex">#F0E8DC · --vesta-blush</div>
+            <div class="swatch-ratio">14.94:1 AAA Coal on Blush</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:var(--vesta-ash)"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">Ash</div>
+            <div class="swatch-hex">#6B4A38 · --vesta-ash</div>
+            <div class="swatch-ratio">7.20:1 AAA on Ivory (support text)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TYPOGRAPHY ─────────────────────────────────────────── -->
+  <section class="section type-section" id="type">
+    <div class="section-narrow">
+      <p class="section-label">TYPOGRAPHY SYSTEM</p>
+
+      <div class="type-row">
+        <div class="type-specimen-display">The care that<br>never goes out.</div>
+        <p class="type-meta">Cormorant Garamond Light 300 · Display · 64–96px · tracking +0.02em · line-height 1.05</p>
+      </div>
+      <div class="type-row">
+        <div class="type-specimen-h1">Sanctuary. Vitality. Continuity.</div>
+        <p class="type-meta">Cormorant Garamond Regular 400 · H1 · 48px</p>
+      </div>
+      <div class="type-row">
+        <div class="type-specimen-h2">The institution that tends.</div>
+        <p class="type-meta">Cormorant Garamond Regular 400 · H2 · 32px</p>
+      </div>
+      <div class="type-row">
+        <div class="type-specimen-h3">Your protocol. Built for how you live.</div>
+        <p class="type-meta">DM Sans SemiBold 600 · H3 · 20px</p>
+      </div>
+      <div class="type-row">
+        <p class="type-specimen-body">Vesta is the institution behind the people who keep their own fire burning. Our flame is the seal that says: this is real, this works, and it was built for you. The care team speaks in plain language. The institution speaks in centuries.</p>
+        <p class="type-meta">DM Sans Regular 400 · Body · 16px · line-height 1.6</p>
+      </div>
+      <div class="type-row">
+        <div class="type-specimen-label">A Vesta House Brand &nbsp;·&nbsp; Kept by Vesta &nbsp;·&nbsp; Programs</div>
+        <p class="type-meta">DM Sans Medium 500 · ALL CAPS label · 10–12px · tracking +0.14em · Ash on Ivory</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── LOGO / MARKS ───────────────────────────────────────── -->
+  <section class="section logo-section" id="logo">
+    <div class="section-narrow">
+      <p class="section-label">LOGO SYSTEM</p>
+      <div class="logo-grid">
+
+        <div class="logo-card">
+          <span class="logo-card-title">PRIMARY LOCKUP</span>
+          <div class="logo-display" style="padding:16px 0;">
+            <svg viewBox="0 0 280 84" width="210" height="63" role="img" aria-label="Vesta primary lockup">
+              <g>
+                <path d="M 30 5 C 44 16 52 36 50 56 C 48 70 42 80 40 82 Q 35 76 30 77 Q 25 76 20 82 C 18 80 12 70 10 56 C 8 36 14 12 30 5 Z" fill="#B84A1C"/>
+                <path d="M 30 28 C 22 36 18 50 20 62 C 22 70 26 76 30 78 C 34 74 38 66 38 56 C 38 44 34 32 30 28 Z" fill="#F8F4EE" fill-opacity="0.92"/>
+              </g>
+              <text x="76" y="60" font-family="'Cormorant Garamond','Book Antiqua',Palatino,Georgia,serif" font-size="52" font-weight="600" letter-spacing="6" fill="#1C1410">VESTA</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="logo-card logo-card-dark">
+          <span class="logo-card-title">MARK ONLY (SEAL)</span>
+          <div class="logo-display" style="padding:16px 0; justify-content:center;">
+            <svg width="72" height="101" viewBox="0 0 180 220" role="img" aria-label="Kept by Vesta seal">
+              <circle cx="90" cy="90" r="80" fill="none" stroke="#F8F4EE" stroke-width="1.5"/>
+              <g transform="translate(55, 16) scale(1.17)">
+                <path d="M 30 5 C 44 16 52 36 50 56 C 48 70 42 80 40 82 Q 35 76 30 77 Q 25 76 20 82 C 18 80 12 70 10 56 C 8 36 14 12 30 5 Z" fill="#B84A1C"/>
+                <path d="M 30 28 C 22 36 18 50 20 62 C 22 70 26 76 30 78 C 34 74 38 66 38 56 C 38 44 34 32 30 28 Z" fill="#F8F4EE" fill-opacity="0.92"/>
+              </g>
+              <text x="90" y="196" text-anchor="middle" font-family="'Cormorant Garamond',Georgia,serif" font-size="13" font-weight="600" letter-spacing="4" fill="#F8F4EE">KEPT BY VESTA</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="logo-card">
+          <span class="logo-card-title">MONOCHROME</span>
+          <div class="logo-display" style="padding:16px 0;">
+            <svg viewBox="0 0 280 84" width="210" height="63" role="img" aria-label="Vesta monochrome">
+              <path d="M 30 5 C 44 16 52 36 50 56 C 48 70 42 80 40 82 Q 35 76 30 77 Q 25 76 20 82 C 18 80 12 70 10 56 C 8 36 14 12 30 5 Z" fill="#1C1410"/>
+              <text x="76" y="60" font-family="'Cormorant Garamond','Book Antiqua',Palatino,Georgia,serif" font-size="52" font-weight="600" letter-spacing="6" fill="#1C1410">VESTA</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="logo-card logo-card-dark">
+          <span class="logo-card-title">REVERSED (ON COAL)</span>
+          <div class="logo-display" style="padding:16px 0;">
+            <svg viewBox="0 0 280 84" width="210" height="63" role="img" aria-label="Vesta reversed">
+              <g>
+                <path d="M 30 5 C 44 16 52 36 50 56 C 48 70 42 80 40 82 Q 35 76 30 77 Q 25 76 20 82 C 18 80 12 70 10 56 C 8 36 14 12 30 5 Z" fill="#B84A1C"/>
+                <path d="M 30 28 C 22 36 18 50 20 62 C 22 70 26 76 30 78 C 34 74 38 66 38 56 C 38 44 34 32 30 28 Z" fill="#F8F4EE" fill-opacity="0.92"/>
+              </g>
+              <text x="76" y="60" font-family="'Cormorant Garamond','Book Antiqua',Palatino,Georgia,serif" font-size="52" font-weight="600" letter-spacing="6" fill="#F8F4EE">VESTA</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mark at scale -->
+      <p class="section-label" style="margin-top:var(--space-12)">MARK AT SCALE — 24px to 120px</p>
+      <div class="scale-row">
+        <div class="scale-item">
+          <svg width="16" height="22" viewBox="0 0 60 84" aria-hidden="true">
+            <path d="M 30 5 C 44 16 52 36 50 56 C 48 70 42 80 40 82 Q 35 76 30 77 Q 25 76 20 82 C 18 80 12 70 10 56 C 8 36 14 12 30 5 Z" fill="#B84A1C"/>
+          </svg>
+          <span class="scale-label">16px</span>
+        </div>
+        <div class="scale-item">
+          <svg width="24" height="34" viewBox="0 0 60 84" aria-hidden="true">
+            <path d="M 30 5 C 44 16 52 36 50 56 C 48 70 42 80 40 82 Q 35 76 30 77 Q 25 76 20 82 C 18 80 12 70 10 56 C 8 36 14 12 30 5 Z" fill="#B84A1C"/>
+          </svg>
+          <span class="scale-label">24px</span>
+        </div>
+        <div class="scale-item">
+          <svg width="36" height="50" viewBox="0 0 60 84" aria-hidden="true">
+            <path d="M 30 5 C 44 16 52 36 50 56 C 48 70 42 80 40 82 Q 35 76 30 77 Q 25 76 20 82 C 18 80 12 70 10 56 C 8 36 14 12 30 5 Z" fill="#B84A1C"/>
+            <path d="M 30 28 C 22 36 18 50 20 62 C 22 70 26 76 30 78 C 34 74 38 66 38 56 C 38 44 34 32 30 28 Z" fill="#F8F4EE" fill-opacity="0.92"/>
+          </svg>
+          <span class="scale-label">36px</span>
+        </div>
+        <div class="scale-item">
+          <svg width="60" height="84" viewBox="0 0 60 84" aria-hidden="true">
+            <path d="M 30 5 C 44 16 52 36 50 56 C 48 70 42 80 40 82 Q 35 76 30 77 Q 25 76 20 82 C 18 80 12 70 10 56 C 8 36 14 12 30 5 Z" fill="#B84A1C"/>
+            <path d="M 30 28 C 22 36 18 50 20 62 C 22 70 26 76 30 78 C 34 74 38 66 38 56 C 38 44 34 32 30 28 Z" fill="#F8F4EE" fill-opacity="0.92"/>
+          </svg>
+          <span class="scale-label">60px</span>
+        </div>
+        <div class="scale-item">
+          <svg width="90" height="126" viewBox="0 0 60 84" aria-hidden="true">
+            <path d="M 30 5 C 44 16 52 36 50 56 C 48 70 42 80 40 82 Q 35 76 30 77 Q 25 76 20 82 C 18 80 12 70 10 56 C 8 36 14 12 30 5 Z" fill="#B84A1C"/>
+            <path d="M 30 28 C 22 36 18 50 20 62 C 22 70 26 76 30 78 C 34 74 38 66 38 56 C 38 44 34 32 30 28 Z" fill="#F8F4EE" fill-opacity="0.92"/>
+          </svg>
+          <span class="scale-label">90px</span>
+        </div>
+        <div class="scale-item">
+          <svg width="120" height="168" viewBox="0 0 60 84" aria-hidden="true">
+            <path d="M 30 5 C 44 16 52 36 50 56 C 48 70 42 80 40 82 Q 35 76 30 77 Q 25 76 20 82 C 18 80 12 70 10 56 C 8 36 14 12 30 5 Z" fill="#B84A1C"/>
+            <path d="M 30 28 C 22 36 18 50 20 62 C 22 70 26 76 30 78 C 34 74 38 66 38 56 C 38 44 34 32 30 28 Z" fill="#F8F4EE" fill-opacity="0.92"/>
+          </svg>
+          <span class="scale-label">120px</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MOTION ─────────────────────────────────────────────── -->
+  <section class="section motion-section" id="motion">
+    <div class="section-narrow">
+      <p class="section-label">MOTION — THE TENDED FLAME</p>
+      <div class="motion-grid">
+        <div>
+          <!-- Animated flame (live CSS animation) -->
+          <svg width="120" height="168" viewBox="0 0 60 84" role="img" aria-label="Vesta animated flame mark">
+            <path class="flame-outer-live"
+              d="M 30 5 C 44 16 52 36 50 56 C 48 70 42 80 40 82 Q 35 76 30 77 Q 25 76 20 82 C 18 80 12 70 10 56 C 8 36 14 12 30 5 Z"
+              fill="#B84A1C"/>
+            <path class="flame-inner-live"
+              d="M 30 28 C 22 36 18 50 20 62 C 22 70 26 76 30 78 C 34 74 38 66 38 56 C 38 44 34 32 30 28 Z"
+              fill="#F8F4EE" fill-opacity="0.92"/>
+          </svg>
+        </div>
+        <div>
+          <p class="motion-description"><strong>The tended flame breathes.</strong> The animation communicates the brand promise in motion: care that is continuous, always alive, never going out. It is not a cartoon fire. It is not a loading spinner. It is a flame being tended.</p>
+          <div class="motion-spec">
+            <div class="motion-spec-item">
+              <span class="motion-spec-key">Duration:</span>
+              <span>3 seconds per cycle (--duration-breath)</span>
+            </div>
+            <div class="motion-spec-item">
+              <span class="motion-spec-key">Easing:</span>
+              <span>cubic-bezier(0.45, 0, 0.55, 1) — ease-in-out breath</span>
+            </div>
+            <div class="motion-spec-item">
+              <span class="motion-spec-key">Outer flame:</span>
+              <span>scaleY 0.97 → 1.02, scaleX 0.99 → 1.01</span>
+            </div>
+            <div class="motion-spec-item">
+              <span class="motion-spec-key">Inner tongue:</span>
+              <span>scaleY 0.95 → 1.04, opacity 0.82 → 0.97 (offset +0.3s)</span>
+            </div>
+            <div class="motion-spec-item">
+              <span class="motion-spec-key">Accessibility:</span>
+              <span>prefers-reduced-motion: animation disabled completely</span>
+            </div>
+            <div class="motion-spec-item">
+              <span class="motion-spec-key">Technology:</span>
+              <span>CSS keyframes only — no JavaScript required</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BRAND ARCHITECTURE ─────────────────────────────────── -->
+  <section class="section arch-section" id="arch">
+    <div class="section-narrow">
+      <p class="section-label">BRAND ARCHITECTURE — THE HOUSE SYSTEM</p>
+      <div class="arch-diagram">
+        <div class="arch-top">
+          <p class="arch-top-label">THE PARENT BRAND · INSTITUTIONAL TRUST · THE SEAL THAT VOUCHES</p>
+          <div class="arch-vesta-name">VESTA</div>
+          <p class="arch-vesta-sub">THE ETERNAL FLAME · THE HOUSE · THE HALLMARK</p>
+        </div>
+        <div class="arch-children">
+          <div class="arch-child">
+            <div class="arch-child-name">[ARTIST A]</div>
+            <div class="arch-child-seal">KEPT BY VESTA</div>
+          </div>
+          <div class="arch-child">
+            <div class="arch-child-name">[ARTIST B]</div>
+            <div class="arch-child-seal">KEPT BY VESTA</div>
+          </div>
+          <div class="arch-child" style="border-color:rgba(248,244,238,0.05); opacity:0.4;">
+            <div class="arch-child-name" style="color:rgba(248,244,238,0.3);">+ more</div>
+            <div class="arch-child-seal" style="color:rgba(248,244,238,0.2);">THE HOUSE GROWS</div>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:var(--size-sm); line-height:1.65; color:var(--color-text-secondary); margin-top:var(--space-6);">
+        Artist leads. Vesta endorses. The flame seals. — See <code>04-brand-architecture/cobrand-lockup.svg</code> and <code>sub-brand-template.html</code> for production assets.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── VOICE ─────────────────────────────────────────────── -->
+  <section class="section voice-section" id="voice">
+    <div class="section-narrow">
+      <p class="section-label">VOICE — WARM · DIRECT · SOVEREIGN</p>
+      <div class="voice-grid">
+        <div class="voice-card voice-do">
+          <div class="voice-card-label">DO</div>
+          <p>"Your hormone levels, read clearly. Your next step, if you want one."</p>
+        </div>
+        <div class="voice-card voice-dont">
+          <div class="voice-card-label">DON'T</div>
+          <p>"Our clinical team will help you understand what your results mean."</p>
+        </div>
+        <div class="voice-card voice-do">
+          <div class="voice-card-label">DO</div>
+          <p>"Month one, complete. Your levels are trending right. Keep going."</p>
+        </div>
+        <div class="voice-card voice-dont">
+          <div class="voice-card-label">DON'T</div>
+          <p>"Congratulations on completing your first month on your wellness journey!"</p>
+        </div>
+        <div class="voice-card voice-do">
+          <div class="voice-card-label">DO</div>
+          <p>"Your protocol. Built for how you actually live."</p>
+        </div>
+        <div class="voice-card voice-dont">
+          <div class="voice-card-label">DON'T</div>
+          <p>"We've designed a personalized treatment plan specifically for you."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── THREE TERRITORIES ─────────────────────────────────── -->
+  <section class="section territories-section" id="territories">
+    <div class="section-narrow">
+      <p class="section-label">THREE CREATIVE TERRITORIES</p>
+      <div class="territory-cards">
+        <div class="territory-card">
+          <span class="territory-tag territory-tag-secondary">TERRITORY A</span>
+          <h3 class="territory-name">The Tended Flame</h3>
+          <p class="territory-sub">Evolutionary — fine-line mark, classical serif, elevated sanctuary</p>
+          <p class="territory-hook">Hook: Trust + Protection. Most fundable; most easily misread as premium wellness. Fine-line outline mark — the flame as heraldic detail.</p>
+          <a href="01-territories/territory-A-evolutionary/moodboard.html" class="territory-link">VIEW MOODBOARD →</a>
+        </div>
+        <div class="territory-card">
+          <span class="territory-tag territory-tag-secondary">TERRITORY B</span>
+          <h3 class="territory-name">Keeper of the Flame</h3>
+          <p class="territory-sub">Disruptive — bold cropped mark, extended grotesque, sovereign at full volume</p>
+          <p class="territory-hook">Hook: Sovereignty + Status. The reframe at maximum power. Heavy-cropped mark breaks the frame — the flame belongs to her, no container needed.</p>
+          <a href="01-territories/territory-B-disruptive/moodboard.html" class="territory-link">VIEW MOODBOARD →</a>
+        </div>
+        <div class="territory-card recommended">
+          <span class="territory-tag">TERRITORY C · RECOMMENDED</span>
+          <h3 class="territory-name">The Eternal Flame</h3>
+          <p class="territory-sub">Category-Breaking — flame in a ring seal, institutional serif, the House</p>
+          <p class="territory-hook">Hook: Belonging + Protection. The only positioning that compounds in value. Institutional seal mark — the flame inside a ring = the certification that vouches.</p>
+          <a href="01-territories/territory-C-category-breaking/moodboard.html" class="territory-link">VIEW MOODBOARD →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── COMPLIANCE ─────────────────────────────────────────── -->
+  <section class="section compliance-section" id="compliance">
+    <div class="section-narrow">
+      <p class="section-label">COMPLIANCE GUARDRAILS — NON-NEGOTIABLE</p>
+      <div class="compliance-grid">
+        <div class="compliance-card">
+          <div class="compliance-card-title">No Before/After</div>
+          <p class="compliance-card-body">No before-and-after photography or copy for any program. FTC Act §5 applies. Show the life, never the transformation arc.</p>
+        </div>
+        <div class="compliance-card">
+          <div class="compliance-card-title">No Guarantees</div>
+          <p class="compliance-card-body"><span class="compliance-card-never">Never:</span> "guaranteed," "proven to lose X lbs," "you will." Individual results vary is required in every program context.</p>
+        </div>
+        <div class="compliance-card">
+          <div class="compliance-card-title">Celebrity Disclosure</div>
+          <p class="compliance-card-body">FTC Endorsement Guides require disclosure of financial interest. "[ARTIST] is a co-owner of [sub-brand]" in all promotional content.</p>
+        </div>
+        <div class="compliance-card">
+          <div class="compliance-card-title">Drug Name Rules</div>
+          <p class="compliance-card-body">Drug names (semaglutide, tirzepatide) do not appear in consumer advertising. "GLP-1 protocols" is the correct brand-layer term.</p>
+        </div>
+        <div class="compliance-card">
+          <div class="compliance-card-title">Forbidden Words</div>
+          <p class="compliance-card-body"><span class="compliance-card-never">Never:</span> miracle, guaranteed, journey, transformation, holistic, divine, revolutionary, game-changer, breakthrough.</p>
+        </div>
+        <div class="compliance-card">
+          <div class="compliance-card-title">Approval Workflow</div>
+          <p class="compliance-card-body">All consumer-facing materials: brand review → healthcare counsel → [CLINICAL PARTNER] clinical review. 5 days routine; 10 days for launches.</p>
+        </div>
+      </div>
+      <p style="margin-top:var(--space-6); font-size:var(--size-sm); color:rgba(248,244,238,0.4);">Full guardrails: <code>05-compliance/guardrails.md</code></p>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div>
+      <div class="footer-wordmark">VESTA</div>
+      <div class="footer-meta" style="margin-top:var(--space-2);">Brand Guidelines v1.0 · Territory C: The Eternal Flame · Recommended</div>
+    </div>
+    <svg width="36" height="50" viewBox="0 0 60 84" role="img" aria-label="Vesta flame mark">
+      <path d="M 30 5 C 44 16 52 36 50 56 C 48 70 42 80 40 82 Q 35 76 30 77 Q 25 76 20 82 C 18 80 12 70 10 56 C 8 36 14 12 30 5 Z" fill="#B84A1C"/>
+      <path d="M 30 28 C 22 36 18 50 20 62 C 22 70 26 76 30 78 C 34 74 38 66 38 56 C 38 44 34 32 30 28 Z" fill="#F8F4EE" fill-opacity="0.92"/>
+    </svg>
+    <div class="footer-meta">
+      Powered by [CLINICAL PARTNER]. Vesta is a parent brand and does not provide clinical services directly.<br>
+      Use [ARTIST] and [CLINICAL PARTNER] placeholders. ©2026 Vesta Health, Inc.
+    </div>
+  </footer>
+
+</body>
+</html>

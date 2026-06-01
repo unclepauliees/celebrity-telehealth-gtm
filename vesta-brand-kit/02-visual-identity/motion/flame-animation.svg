@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" width="120" height="160"
+     role="img" aria-label="Vesta living flame — animated mark">
+  <title>Vesta — The Tended Flame (animated)</title>
+  <!--
+    MOTION SPEC — "THE TENDED FLAME"
+    ─────────────────────────────────────────────────────────────────
+    Concept: a flame that breathes. Not flickering — tended.
+    Premium, never cartoonish.
+
+    Layers (back to front):
+    1. Outer vessel glow — very slow radial warmth pulse, 3s
+    2. Outer flame body — subtle scaleY breath, 3s, ease-in-out
+    3. Inner tongue — slightly faster cycle offset by 0.3s, suggesting
+       the inner fire is autonomous and alive
+
+    Constraints:
+    • No JavaScript. CSS animation only, embedded in <style>.
+    • @media (prefers-reduced-motion: reduce) disables all animation.
+    • Total motion is subtle: outer scale range 0.97–1.02, inner
+      opacity 0.82–0.96. Nothing bounces, pulses rapidly, or
+      resembles a loading spinner.
+
+    This is the brand promise in motion: care that never goes out.
+    ─────────────────────────────────────────────────────────────────
+  -->
+  <defs>
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        .flame-outer {
+          transform-origin: 60px 120px; /* anchor at vessel base */
+          animation: flameBreathe 3s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+        }
+        .flame-inner {
+          transform-origin: 60px 120px;
+          animation:
+            flameInnerBreathe 3s cubic-bezier(0.45, 0, 0.55, 1) infinite,
+            flameGlow 3s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+          animation-delay: 0.3s, 0.3s;
+        }
+        .flame-warmth {
+          animation: warmthPulse 3s ease-in-out infinite;
+        }
+        @keyframes flameBreathe {
+          0%, 100% { transform: scaleY(0.97) scaleX(0.99); }
+          50%       { transform: scaleY(1.02) scaleX(1.01); }
+        }
+        @keyframes flameInnerBreathe {
+          0%, 100% { transform: scaleY(0.95) scaleX(0.97); }
+          50%       { transform: scaleY(1.04) scaleX(1.03); }
+        }
+        @keyframes flameGlow {
+          0%, 100% { fill-opacity: 0.82; }
+          50%       { fill-opacity: 0.96; }
+        }
+        @keyframes warmthPulse {
+          0%, 100% { opacity: 0.12; r: 46px; }
+          50%       { opacity: 0.22; r: 52px; }
+        }
+      }
+    </style>
+
+    <!-- Warm glow filter -->
+    <filter id="warmGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/>
+      <feColorMatrix type="matrix"
+        values="1 0.3 0 0 0
+                0.2 0.5 0 0 0
+                0   0   0 0 0
+                0   0   0 0.6 0"
+        in="blur" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="120" height="160" fill="#F8F4EE" rx="4"/>
+
+  <!-- Warm ambient glow behind flame -->
+  <circle class="flame-warmth" cx="60" cy="100" r="46" fill="#B84A1C" fill-opacity="0.12"/>
+
+  <!-- Outer flame body -->
+  <g class="flame-outer" filter="url(#warmGlow)">
+    <path
+      d="M 60 22
+         C 82 38 96 66 92 102
+         C 88 128 76 144 60 146
+         Q 52 140 48 136
+         Q 44 140 40 136
+         C 24 128 12 108 12 86
+         C 12 60 24 36 60 22 Z"
+      fill="#B84A1C"/>
+  </g>
+
+  <!-- Inner tongue — the living sacred fire -->
+  <path class="flame-inner"
+    d="M 60 58
+       C 46 70 40 90 42 108
+       C 44 122 52 132 60 136
+       C 68 130 76 118 76 104
+       C 76 86 70 68 60 58 Z"
+    fill="#F8F4EE" fill-opacity="0.92"/>
+
+  <!-- "Always on" indicator — a small, permanent ember glow at base -->
+  <circle cx="60" cy="140" r="3" fill="#D4983A" opacity="0.7"/>
+</svg>

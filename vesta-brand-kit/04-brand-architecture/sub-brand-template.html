@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--
+    VESTA SUB-BRAND PAGE TEMPLATE
+    ─────────────────────────────────────────────────────────────────
+    HOW TO USE THIS TEMPLATE
+    ─────────────────────────────────────────────────────────────────
+    This file proves the brand architecture scales to any new celebrity
+    sub-brand by swapping four variables. Everything else — layout,
+    type, Vesta flame, trust seal — stays constant.
+
+    VARIABLES TO REPLACE FOR EACH NEW ARTIST:
+    ──────────────────────────────────────────
+    1. [ARTIST]         — Celebrity's public name or chosen sub-brand name
+    2. [ARTIST_ACCENT]  — Celebrity's one accent color (hex). Must pass
+                          WCAG AA with white text for CTA use (≥4.5:1).
+                          Default: Vesta Ember #B84A1C
+    3. [PROGRAM_TYPE]   — Primary program offered (e.g., "Weight Care",
+                          "Hormone Health", "Sexual Wellness", "Longevity")
+    4. [PROGRAM_DESC]   — 2–3 sentence program description (artist's voice,
+                          Vesta compliance rules apply — see guardrails.md)
+
+    THE VESTA FLAME (#B84A1C) IS NEVER REPLACED OR RECOLORED.
+    THE TRUST SEAL IS NON-NEGOTIABLE — IT MUST APPEAR IN THE HEADER.
+    ─────────────────────────────────────────────────────────────────
+  -->
+
+  <title>[ARTIST] — Kept by Vesta</title>
+
+  <!-- Vesta tokens (always links to parent system) -->
+  <link rel="stylesheet" href="../02-visual-identity/color/tokens.css">
+
+  <style>
+    /* ── FONT LOADING ──────────────────────────────────────── */
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap');
+
+    /* ── ARTIST VARIABLE (override per sub-brand) ──────────── */
+    :root {
+      --artist-accent: [ARTIST_ACCENT]; /* e.g., #7B3FA0 — must pass WCAG AA on white */
+      --artist-accent-dark: color-mix(in srgb, [ARTIST_ACCENT] 80%, #1C1410);
+    }
+    /* FALLBACK if CSS variable substitution is not done: */
+    :root { --artist-accent: #B84A1C; }
+
+    /* ── RESET ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body, 'DM Sans', ui-sans-serif, system-ui, sans-serif);
+      background: var(--color-bg-primary, #F8F4EE);
+      color: var(--color-text-primary, #1C1410);
+      line-height: var(--leading-normal, 1.5);
+    }
+
+    /* ── NAVIGATION ─────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--vesta-coal, #1C1410);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      height: 60px;
+      border-bottom: 1px solid rgba(248,244,238,0.08);
+    }
+    .nav-left { display: flex; align-items: center; gap: 16px; }
+    .nav-artist {
+      font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--vesta-ivory, #F8F4EE);
+      letter-spacing: 0.02em;
+    }
+    .nav-divider { width: 1px; height: 18px; background: rgba(248,244,238,0.2); }
+    .nav-vesta {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--vesta-ash, #6B4A38);
+    }
+    .nav-right { display: flex; align-items: center; gap: 24px; }
+    .nav-link {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: rgba(248,244,238,0.65);
+      text-decoration: none;
+    }
+    .nav-cta {
+      background: var(--artist-accent);
+      color: var(--vesta-white, #FFFFFF);
+      padding: 8px 20px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.10em;
+      text-decoration: none;
+    }
+
+    /* ── HERO ─────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background: var(--vesta-coal, #1C1410);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 60px;
+    }
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 64px;
+    }
+    .hero-program-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      color: var(--artist-accent);
+      margin-bottom: 24px;
+    }
+    .hero-artist-name {
+      font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+      font-size: clamp(52px, 6vw, 80px);
+      font-weight: 600;
+      color: var(--vesta-ivory, #F8F4EE);
+      letter-spacing: 0.02em;
+      line-height: 1.0;
+      margin-bottom: 16px;
+    }
+    .hero-program-name {
+      font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 400;
+      color: var(--vesta-amber, #D4983A);
+      letter-spacing: 0.02em;
+      margin-bottom: 32px;
+    }
+    .hero-desc {
+      font-size: 16px;
+      line-height: 1.7;
+      color: rgba(248,244,238,0.65);
+      max-width: 440px;
+      margin-bottom: 48px;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--artist-accent);
+      color: var(--vesta-white, #FFFFFF);
+      padding: 16px 36px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.10em;
+      text-decoration: none;
+      max-width: fit-content;
+    }
+    .hero-trust {
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-trust-text {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: rgba(248,244,238,0.4);
+    }
+    .hero-visual {
+      background: color-mix(in srgb, var(--artist-accent) 8%, #1C1410);
+      border-left: 1px solid rgba(248,244,238,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-visual-inner {
+      text-align: center;
+      color: rgba(248,244,238,0.1);
+      font-family: var(--font-display, Georgia, serif);
+      font-size: 120px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+    }
+    /* Artist photo placeholder (replace with <img> in production) */
+    .artist-photo-placeholder {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0; left: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(28,20,16,0) 60%,
+        rgba(28,20,16,0.7) 100%
+      );
+    }
+
+    /* ── PROGRAMS ─────────────────────────────────────────── */
+    .programs-section {
+      padding: 96px 64px;
+      background: var(--vesta-ivory, #F8F4EE);
+    }
+    .section-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      color: var(--vesta-ash, #6B4A38);
+      margin-bottom: 48px;
+    }
+    .program-item {
+      border-top: 1px solid var(--vesta-stone, #E8DFD3);
+      padding: 32px 0;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 40px;
+    }
+    .program-item-name {
+      font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+    .program-item-sub {
+      font-size: 13px;
+      color: var(--vesta-ash, #6B4A38);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+    .program-arrow {
+      color: var(--artist-accent);
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    /* ── TRUST SECTION ─────────────────────────────────────── */
+    .trust-section {
+      background: var(--vesta-coal, #1C1410);
+      padding: 96px 64px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .trust-seal-wrap { flex-shrink: 0; }
+    .trust-headline {
+      font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+      font-size: clamp(28px, 3.5vw, 48px);
+      font-weight: 400;
+      color: var(--vesta-ivory, #F8F4EE);
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      margin-bottom: 24px;
+    }
+    .trust-body {
+      font-size: 15px;
+      line-height: 1.7;
+      color: rgba(248,244,238,0.65);
+    }
+    .trust-clinical {
+      margin-top: 24px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.10em;
+      color: rgba(248,244,238,0.3);
+    }
+
+    /* ── INTAKE TEASER ──────────────────────────────────────── */
+    .intake-section {
+      background: var(--vesta-blush, #F0E8DC);
+      padding: 80px 64px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .intake-headline {
+      font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+    .intake-sub {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--vesta-ash, #6B4A38);
+    }
+    .intake-form-preview {
+      background: var(--vesta-ivory, #F8F4EE);
+      border: 1px solid var(--vesta-stone, #E8DFD3);
+      padding: 40px;
+    }
+    .intake-field-group { margin-bottom: 24px; }
+    .intake-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--vesta-ash, #6B4A38);
+      margin-bottom: 8px;
+    }
+    .intake-input {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--vesta-stone, #E8DFD3);
+      padding: 10px 0;
+      font-family: var(--font-body, 'DM Sans', sans-serif);
+      font-size: 15px;
+      background: transparent;
+      color: var(--vesta-coal, #1C1410);
+      outline: none;
+    }
+    .intake-input::placeholder { color: var(--vesta-stone, #E8DFD3); }
+    .intake-submit {
+      width: 100%;
+      background: var(--artist-accent);
+      color: var(--vesta-white, #FFFFFF);
+      border: none;
+      padding: 16px;
+      font-family: var(--font-body, 'DM Sans', sans-serif);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.10em;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .intake-disclaimer {
+      font-size: 10px;
+      color: var(--vesta-ash, #6B4A38);
+      line-height: 1.5;
+      margin-top: 16px;
+    }
+
+    /* ── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      background: var(--vesta-coal, #1C1410);
+      border-top: 1px solid rgba(248,244,238,0.08);
+      padding: 48px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-left { display: flex; flex-direction: column; gap: 8px; }
+    .footer-brand {
+      font-family: var(--font-display, Georgia, serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--vesta-ivory, #F8F4EE);
+      letter-spacing: 0.02em;
+    }
+    .footer-endorsement {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--vesta-ash, #6B4A38);
+    }
+    .footer-legal {
+      font-size: 10px;
+      color: rgba(248,244,238,0.3);
+      line-height: 1.6;
+      max-width: 400px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="nav-left">
+      <span class="nav-artist">[ARTIST]</span>
+      <div class="nav-divider"></div>
+      <span class="nav-vesta">KEPT BY VESTA</span>
+    </div>
+    <div class="nav-right">
+      <a href="#programs" class="nav-link">Programs</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#intake" class="nav-cta">Get Started</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-program-label">[PROGRAM_TYPE] &nbsp;·&nbsp; A VESTA HOUSE BRAND</div>
+      <h1 class="hero-artist-name">[ARTIST]</h1>
+      <h2 class="hero-program-name">[PROGRAM_TYPE]</h2>
+      <p class="hero-desc">
+        [PROGRAM_DESC]
+        <!-- Example: "Their protocols. Clinically supervised and built around how they actually live.
+        The care that keeps you at your best — continuously, not once." -->
+      </p>
+      <a href="#intake" class="hero-cta">
+        <svg width="12" height="17" viewBox="0 0 60 84" aria-hidden="true">
+          <path d="M 30 5 C 44 16 52 36 50 56 C 48 70 42 80 40 82 Q 35 76 30 77 Q 25 76 20 82 C 18 80 12 70 10 56 C 8 36 14 12 30 5 Z" fill="#FFFFFF"/>
+        </svg>
+        BEGIN YOUR PROTOCOL
+      </a>
+      <div class="hero-trust">
+        <!-- Inline Vesta flame seal (always ember, always present) -->
+        <svg width="20" height="24" viewBox="0 0 180 220" aria-label="Kept by Vesta">
+          <circle cx="90" cy="90" r="80" fill="none" stroke="#B84A1C" stroke-width="3"/>
+          <g transform="translate(55, 16) scale(1.17)">
+            <path d="M 30 5 C 44 16 52 36 50 56 C 48 70 42 80 40 82 Q 35 76 30 77 Q 25 76 20 82 C 18 80 12 70 10 56 C 8 36 14 12 30 5 Z" fill="#B84A1C"/>
+          </g>
+        </svg>
+        <span class="hero-trust-text">KEPT BY VESTA &nbsp;·&nbsp; CLINICALLY SUPERVISED</span>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <!-- Replace .hero-visual-inner with <img src="[artist-photo].jpg" ...> in production -->
+      <div class="artist-photo-placeholder"></div>
+      <div class="hero-visual-inner">[A]</div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section class="programs-section" id="programs">
+    <p class="section-label">YOUR PROGRAM &nbsp;&nbsp; ——</p>
+    <div class="program-item">
+      <div>
+        <div class="program-item-name">[PROGRAM_TYPE]</div>
+        <div class="program-item-sub">Clinically supervised · Licensed practitioners · Telehealth access</div>
+      </div>
+      <span class="program-arrow">→</span>
+    </div>
+    <div class="program-item">
+      <div>
+        <div class="program-item-name">Ongoing Care</div>
+        <div class="program-item-sub">Monthly check-ins · Protocol adjustments · Always on</div>
+      </div>
+      <span class="program-arrow">→</span>
+    </div>
+    <div class="program-item">
+      <div>
+        <div class="program-item-name">Your Care Team</div>
+        <div class="program-item-sub">Board-certified clinicians · Direct messaging · Quick response</div>
+      </div>
+      <span class="program-arrow">→</span>
+    </div>
+  </section>
+
+  <!-- TRUST / ABOUT VESTA -->
+  <section class="trust-section" id="about">
+    <div class="trust-seal-wrap">
+      <svg width="120" height="147" viewBox="0 0 180 220" aria-label="Kept by Vesta seal">
+        <circle cx="90" cy="90" r="80" fill="none" stroke="#F8F4EE" stroke-width="1.2"/>
+        <circle cx="90" cy="90" r="73" fill="none" stroke="#F8F4EE" stroke-width="0.4" opacity="0.35"/>
+        <g transform="translate(55, 16) scale(1.17)">
+          <path d="M 30 5 C 44 16 52 36 50 56 C 48 70 42 80 40 82 Q 35 76 30 77 Q 25 76 20 82 C 18 80 12 70 10 56 C 8 36 14 12 30 5 Z" fill="#B84A1C"/>
+          <path d="M 30 28 C 22 36 18 50 20 62 C 22 70 26 76 30 78 C 34 74 38 66 38 56 C 38 44 34 32 30 28 Z" fill="#F8F4EE" fill-opacity="0.92"/>
+        </g>
+        <line x1="30" y1="183" x2="150" y2="183" stroke="rgba(248,244,238,0.3)" stroke-width="0.5"/>
+        <text x="90" y="196" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="13" font-weight="600" letter-spacing="4" fill="#F8F4EE">KEPT BY VESTA</text>
+      </svg>
+    </div>
+    <div>
+      <h2 class="trust-headline">The flame on this program<br>means something.</h2>
+      <p class="trust-body">Vesta is the institution behind brands that have been clinically evaluated, culturally understood, and personally owned by the artists who lead them. When you see our flame, you're looking at care that has been kept — not assembled.</p>
+      <p class="trust-body" style="margin-top:16px;">[ARTIST] is a co-owner of this program. They helped design it. They hold it to the standard they hold themselves to. And it is powered by [CLINICAL PARTNER], a licensed telehealth infrastructure provider.</p>
+      <p class="trust-clinical">Powered by [CLINICAL PARTNER] · Licensed in all 50 states · Supervised by board-certified clinicians</p>
+    </div>
+  </section>
+
+  <!-- INTAKE FORM PREVIEW -->
+  <section class="intake-section" id="intake">
+    <div>
+      <h2 class="intake-headline">Tell us about yourself.<br>We'll do the rest.</h2>
+      <p class="intake-sub">Your intake takes about 8 minutes. Everything you share is private. Your care team reviews your answers within 24 hours.</p>
+    </div>
+    <div class="intake-form-preview">
+      <form>
+        <div class="intake-field-group">
+          <label class="intake-label" for="tmpl-name">YOUR NAME</label>
+          <input class="intake-input" id="tmpl-name" type="text" placeholder="First name" autocomplete="given-name">
+        </div>
+        <div class="intake-field-group">
+          <label class="intake-label" for="tmpl-email">EMAIL ADDRESS</label>
+          <input class="intake-input" id="tmpl-email" type="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="intake-field-group">
+          <label class="intake-label" for="tmpl-program">PROGRAM</label>
+          <input class="intake-input" id="tmpl-program" type="text" value="[PROGRAM_TYPE]" readonly>
+        </div>
+        <button class="intake-submit" type="button">BEGIN INTAKE</button>
+        <p class="intake-disclaimer">Individual results vary. [ARTIST] [PROGRAM_TYPE] is clinically supervised by [CLINICAL PARTNER]. This is not a substitute for emergency care. See full disclaimer at vesta.health/legal.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-left">
+      <div class="footer-brand">[ARTIST]</div>
+      <div class="footer-endorsement">A VESTA HOUSE BRAND &nbsp;·&nbsp; KEPT BY VESTA</div>
+    </div>
+    <svg width="28" height="34" viewBox="0 0 60 84" aria-label="Vesta flame mark">
+      <path d="M 30 5 C 44 16 52 36 50 56 C 48 70 42 80 40 82 Q 35 76 30 77 Q 25 76 20 82 C 18 80 12 70 10 56 C 8 36 14 12 30 5 Z" fill="#B84A1C"/>
+      <path d="M 30 28 C 22 36 18 50 20 62 C 22 70 26 76 30 78 C 34 74 38 66 38 56 C 38 44 34 32 30 28 Z" fill="#F8F4EE" fill-opacity="0.92"/>
+    </svg>
+    <div class="footer-legal">
+      Powered by [CLINICAL PARTNER]. [ARTIST] is a co-owner of this program. Individual results vary. This program is not a substitute for emergency or primary care. ©2026 Vesta Health, Inc.
+    </div>
+  </footer>
+
+</body>
+</html>
