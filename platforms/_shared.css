@@ -81,6 +81,10 @@
   --platform-accent: #3D7A68;       /* Healthcare Teal */
   --platform-accent-soft: rgba(61, 122, 104, 0.4);
 }
+[data-platform="iam"] {
+  --platform-accent: #B8A882;       /* IAM Gold */
+  --platform-accent-soft: rgba(184, 168, 130, 0.4);
+}
 
 /* ═══ RESET ═══ */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
